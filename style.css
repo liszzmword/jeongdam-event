@@ -1,0 +1,76 @@
+/* 응모 페이지와 명단 화면이 같이 쓰는 도트 모양. 색과 창, 단추 모양은 게임(src/px.js)과 같아요. 도트 한 칸은 2px */
+@font-face{font-family:"JD Dot";font-weight:400;font-display:swap;src:url("art/dot11.woff2") format("woff2")}
+@font-face{font-family:"JD Dot";font-weight:700;font-display:swap;src:url("art/dot11b.woff2") format("woff2")}
+@font-face{font-family:"JD Dot 14";font-display:swap;src:url("art/dot14.woff2") format("woff2")}
+/* 어두운 화면을 쓰는 휴대폰이 색을 억지로 바꾸지 않게 해요 */
+:root{color-scheme:only light;--K:#1d1433;--w:#c9d6f2;--x:#8c96bc;--X:#4a5178;--Z:#30305c;--R:#e8364f;--r:#a81e48;--p:#ff93a8;--O:#f98a2e;--Y:#ffd43a;--y:#db9418;--l:#fff3a6;--L:#b4e34f;--N:#47b94c;--n:#1c7a4e;--e:#0f4a44;--B:#3f7ef5;--b:#2747af;--S:#6cc7fb;--s:#bdebfd;--V:#9059dc;--v:#532b92;--u:#cfa2fa;--T:#b46f41;--t:#743f2a;--h:#e3ae75;--c:#fff5dc;--d:#f0d9a8;
+  --fb:"JD Dot","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--f:var(--fb);--fs:18px;--ss:16px;
+  --line:2px 0 0 var(--K),-2px 0 0 var(--K),0 2px 0 var(--K),0 -2px 0 var(--K),2px 2px 0 var(--K),-2px -2px 0 var(--K),2px -2px 0 var(--K),-2px 2px 0 var(--K)}
+/* 화면이 성긴 컴퓨터에서는 한 칸이 1px로 딱 맞는 글꼴을 써요 */
+@media (max-resolution:1.4dppx){:root{--f:"JD Dot 14","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--fs:15px;--ss:15px}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#c6ebfe;scroll-padding-top:60px}
+img{image-rendering:pixelated}
+/* 하늘. 아래로 내려갈수록 밝아지고, 구름이 천천히 흘러요 */
+body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow-x:clip;isolation:isolate;background:#c6ebfe url("art/sky.png") repeat-x 0 0/16px 840px;image-rendering:pixelated;font:400 var(--fs)/1.56 var(--f);color:var(--K);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:640px;background:url("art/clouds.png") repeat-x 0 0/480px 300px;image-rendering:pixelated;animation:drift 120s steps(240) infinite}
+@keyframes drift{to{background-position-x:-480px}}
+main{position:relative;z-index:1;width:100%}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+p,small,dd,li{text-wrap:pretty}
+h1,h2,.btn{font-family:var(--fb)}
+b,strong,label{font-weight:700}
+/* 창: 게임의 창처럼 모서리를 계단으로 깎고 안쪽에 옅은 테두리를 둘러요 */
+.win{position:relative;margin:4px;padding:22px 16px;background:#fff;--in:var(--w);box-shadow:-2px 0 0 var(--in),2px 0 0 var(--in),0 -2px 0 var(--in),0 2px 0 var(--in),0 0 0 2px var(--K),-4px 0 0 var(--K),4px 0 0 var(--K),0 -4px 0 var(--K),0 4px 0 var(--K),0 8px 0 rgba(29,20,51,.26)}
+/* 창 위에 걸친 이름표 */
+.tag{--bg:var(--R);--lo:var(--r);--hi:var(--p);width:max-content;max-width:calc(100% - 16px);margin:-42px auto 16px;padding:5px 16px 9px;background:var(--bg);box-shadow:inset 0 2px 0 var(--hi),inset 0 -4px 0 var(--lo),-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K);color:#fff;font-size:24px;line-height:1.3;text-align:center;text-shadow:var(--line)}
+.tag.blue{--bg:var(--B);--lo:var(--b);--hi:var(--S)}
+/* 단추: 누르면 두 칸 내려가요 */
+.btn{--bg:var(--N);--hi:var(--L);--lo:var(--n);position:relative;display:flex;align-items:center;justify-content:center;width:calc(100% - 4px);min-height:56px;margin:2px 2px 8px;padding:9px 16px 13px;border:0;border-radius:0;background:var(--bg);box-shadow:inset 0 2px 0 var(--hi),inset 0 -4px 0 var(--lo),-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K),-2px 6px 0 var(--K),2px 6px 0 var(--K),0 8px 0 var(--K);color:#fff;font-size:24px;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;text-shadow:var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn.ghost{--bg:#fff;--hi:#fff;--lo:var(--w);color:var(--K);text-shadow:none;font-family:var(--f);font-size:var(--fs)}
+.btn.red{--bg:var(--R);--hi:var(--p);--lo:var(--r)}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:inset 0 2px 0 var(--hi),inset 0 -4px 0 var(--lo),-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K),-2px 2px 0 var(--K),2px 2px 0 var(--K),0 4px 0 var(--K)}
+.btn:disabled{--bg:var(--x);--hi:var(--w);--lo:var(--X);cursor:default}
+.btn.ghost:disabled{--bg:#fff;--lo:var(--w);color:var(--X)}
+.text{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;min-height:44px;padding:0 4px;cursor:pointer}
+a{color:var(--b)}
+:focus-visible{outline:4px solid var(--R);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+input[type=text],input[type=tel],input[type=number],input[type=password],select{width:calc(100% - 4px);height:52px;margin:2px;padding:4px 14px 0;border:0;border-radius:0;background:#fff;box-shadow:inset 0 4px 0 #e4ebfa,-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K);font-size:24px;-webkit-appearance:none;appearance:none}
+input:focus-visible,select:focus-visible{outline-color:var(--Y);outline-offset:2px}
+select{padding-right:40px;font-size:var(--fs);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 9 6' shape-rendering='crispEdges' fill='%231d1433'%3E%3Cpath d='M0 0h9v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+input::placeholder{color:#6a7299;opacity:1}
+input[aria-invalid=true]{background:#fff0f2;box-shadow:inset 0 4px 0 #ffd5dc,-2px 0 0 var(--r),2px 0 0 var(--r),0 -2px 0 var(--r),0 2px 0 var(--r),0 0 0 4px var(--p)}
+input[type=checkbox]{flex:none;width:26px;height:26px;margin:2px;border-radius:0;background:#fff;box-shadow:inset 0 4px 0 #e4ebfa,-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K);-webkit-appearance:none;appearance:none;image-rendering:pixelated;cursor:pointer}
+input[type=checkbox]:checked{background:var(--N) url("art/check.png") no-repeat center/18px 16px;box-shadow:inset 0 2px 0 var(--L),inset 0 -2px 0 var(--n),-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K)}
+.err{color:var(--r);font-weight:700;font-size:var(--ss);line-height:1.5}
+.err:not(:empty){margin-top:8px;padding-left:12px;border-left:4px solid var(--R)}
+.test{position:relative;z-index:1;padding:7px 16px;background:var(--K);color:#fff;font-size:var(--ss);text-align:center}
+/* 어디서든 쇼핑몰로 가는 띠. 게임 위쪽에도 똑같은 띠가 있어요 */
+.mall{position:sticky;top:0;z-index:5;background:var(--Z);box-shadow:inset 0 2px 0 #4a4a86,inset 0 -2px 0 var(--K),0 2px 0 var(--K)}
+.mall a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:2px 16px 4px;color:#fff;text-decoration:none;line-height:1.3}
+.mall span{color:var(--Y);font-weight:700}
+.mall span::after{content:"";display:inline-block;width:8px;height:12px;margin-left:8px;background:var(--Y);clip-path:polygon(0 0,25% 0,25% 16.6%,50% 16.6%,50% 33.3%,75% 33.3%,75% 50%,100% 50%,75% 50%,75% 66.6%,50% 66.6%,50% 83.3%,25% 83.3%,25% 100%,0 100%)}
+.mall a:focus-visible{outline-color:var(--Y);outline-offset:-4px}
+/* 가게 이름 간판 */
+.lab{width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:6px 16px 12px;background:var(--c);box-shadow:inset 0 -6px 0 var(--N),-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K);color:var(--n);font-weight:700;line-height:1.4;text-align:center}
+/* 맨 아래 언덕과 땅 */
+.land{position:relative;margin-top:auto;background:url("art/grass.png") repeat-x 0 0/32px 32px,url("art/soil.png") repeat 0 32px/32px 64px;image-rendering:pixelated}
+.land::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:100%;height:156px;background:url("art/hill.png") repeat-x center 0/480px 156px;image-rendering:pixelated;pointer-events:none}
+/* 땅에 박힌 나무 판 */
+.land{padding:50px 16px max(24px,env(safe-area-inset-bottom))}
+.shop{width:max-content;max-width:min(440px,100%);margin:0 auto;padding:12px 24px 8px;background:var(--t);box-shadow:inset 0 2px 0 var(--T),inset 0 -4px 0 #562c1e,-2px 0 0 var(--K),2px 0 0 var(--K),0 -2px 0 var(--K),0 2px 0 var(--K);color:var(--c);font-size:var(--ss);text-align:center}
+.shop b{display:block;font-size:var(--fs)}
+.shop a{display:inline-block;padding:9px 0;color:var(--l);font-weight:700;text-decoration-thickness:2px;text-underline-offset:5px}
+.shop p{white-space:pre-line;line-height:1.5}
+dialog{margin:auto;width:min(348px,calc(100vw - 40px));padding:0 16px 14px;border:0;overflow:visible;color:var(--K);background:#fff;box-shadow:-2px 0 0 var(--w),2px 0 0 var(--w),0 -2px 0 var(--w),0 2px 0 var(--w),0 0 0 2px var(--K),-4px 0 0 var(--K),4px 0 0 var(--K),0 -4px 0 var(--K),0 4px 0 var(--K)}
+dialog::backdrop{background:rgba(29,20,51,.55)}
+dialog h2{margin:0 -16px 16px;padding:9px 14px 11px;background:var(--B);box-shadow:0 2px 0 var(--K);color:#fff;font-size:var(--fs);line-height:1.4;text-align:center;text-shadow:0 2px 0 var(--K)}
+dialog p{margin-bottom:16px;white-space:pre-line}
+dialog>div{display:flex;flex-wrap:wrap;gap:4px 10px}
+dialog .btn{flex:1 1 7em;width:auto;min-height:48px;padding:8px 8px 12px;font-size:var(--fs);overflow-wrap:normal}
+dialog .btn:not(.ghost){text-shadow:0 2px 0 var(--lo)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.win,.btn,.tag,.lab,input,select,dialog{border:2px solid!important}}
