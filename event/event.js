@@ -30,14 +30,19 @@ const past = m => { const a = Date.parse(I?.event.start) / 1000; return !!m.gone
 // 화면이 바뀐 바로 뒤에는 0.7초 동안 누르기를 받지 않아요. 단추를 두 번 누른 손가락이 다음 화면의 동의 칸을 누르지 않게요
 let still = 0; const hush = () => { document.body.classList.add('still'); clearTimeout(still); still = setTimeout(() => document.body.classList.remove('still'), 700) }
 function show(id) { hush(); for (const k of ['page', 'done', 'gone']) $(k).hidden = k !== id; scrollTo(0, 0); $(id + '-t')?.focus({ preventScroll: true }); float() }
+const has = s => !!s && !/\[\?\]/.test(s)
+// 지금까지 응모한 분 수. 화면을 보고 있는 동안 20초마다 새로 받아요
+function crowd(n) { const c = $('crowd'), b = $('crowd-n'), was = b.textContent, now = n > 0 ? n.toLocaleString('ko-KR') + '명이' : ''; c.hidden = I.state !== 'open' && !(n > 0); if (c.dataset.zero !== (n > 0 ? '' : '1')) { c.dataset.zero = n > 0 ? '' : '1'; c.firstElementChild.textContent = n > 0 ? '지금까지' : ''; $('crowd-t').textContent = n > 0 ? '응모했어요' : '첫 번째로 응모해 보세요' } if (was !== now) { b.textContent = now; if (was) { b.classList.remove('up'); void b.offsetWidth; b.classList.add('up') } } }
+setInterval(async () => { if (!I || document.hidden || $('page').hidden || I.state !== 'open') return; try { const r = await (await fetch('/api/ping', { cache: 'no-store' })).json(); if (r.ok) crowd(I.total = r.total) } catch {} }, 20000)
 function paint() {
+  crowd(I.total); for (const e of document.querySelectorAll('[data-sms]')) e.hidden = !I.sms; for (const e of document.querySelectorAll('[data-free]')) e.hidden = !!I.sms; $('f-ask').hidden = $('d-tip').hidden = !has(I.event.contact)
   document.title = I.event.title || document.title; const bare = I.state === 'unset' && !I.test
   $('info').hidden = $('per').hidden = bare; $('cond').hidden = bare || I.state === 'over'; $('shop-t').hidden = !I.event.shop; $('shop-t').textContent = I.event.shop || ''
   const N = I.event.daily, D = I.event.draws, many = N && I.state !== 'over' ? D === 1 ? N + '명' : `날마다 ${N}명` : ''; $('per-t').textContent = I.state === 'soon' ? from() + '부터' : I.state === 'over' ? (I.event.end ? day(I.event.end) + '에 끝났어요' : '끝났어요') : I.event.free ? from() + '부터' : till() + '까지'; $('per-n').textContent = many
   const lot = I.lot > 0; for (const e of document.querySelectorAll('[data-lot]')) e.hidden = !lot; for (const e of document.querySelectorAll('[data-daily]')) e.hidden = !I.daily || D === 1; for (const e of document.querySelectorAll('[data-once]')) e.hidden = lot || !!I.step || (I.daily && D !== 1); for (const e of document.querySelectorAll('[data-step]')) e.hidden = !I.step; for (const [k, v] of [['every', I.step], ['top', I.top], ['laps', I.laps], ['all', I.step ? Math.floor(I.top / I.step) : '']]) for (const e of document.querySelectorAll(`[data-${k}]`)) e.textContent = v; for (const e of document.querySelectorAll('[data-cap]')) e.textContent = I.lot
   $('f-prize').textContent = I.event.prize || '[?]'; $('f-few').hidden = !(N > 1); $('f-few').textContent = D === 1 ? '응모하신 분이 그보다 적으면 그만큼만 뽑아요' : '응모하신 분이 그보다 적은 날은 그만큼만 뽑아요'; $('f-once').hidden = D === 1; $('f-winners').textContent = !N ? '[?]' : D > 1 ? `하루 ${N}명, 모두 ${N * D}명` : D ? `${N}명` : `하루 ${N}명`; linked($('f-contact'), I.event.contact || '[?]')
   $('f-at').textContent = night(); $('c-draw').textContent = night() + '에 추첨해요'; const one = D === 1 && !clock(I.event.start) && !clock(I.event.end), y = kst(I.event.start)?.getUTCFullYear() !== kst(I.event.end)?.getUTCFullYear(); $('f-when').textContent = I.event.free ? `${day(I.event.start, true)}${clock(I.event.start)}부터. 끝나는 날은 정해지면 이 페이지에서 미리 알려 드려요` : one ? day(I.event.start, true) + ' 하루' : `${day(I.event.start, true)}${clock(I.event.start)}부터 ${day(I.event.end, y)}${clock(I.event.end)}까지`; $('f-draw').hidden = D === 1; $('f-draw').textContent = '한 번 응모하시면 뽑히실 때까지 날마다 추첨에 들어가요. 한 번 뽑힌 분은 그 뒤 추첨에서 빠져요'
-  $('f-wait').hidden = !I.event.waitDays; $('f-wait').textContent = `. 주소가 맞지 않으면 문자로 다시 여쭤보고, ${I.event.waitDays}일 안에 답이 없으시면 다른 분을 뽑아요`; $('n-keeper').textContent = I.event.keeper && !/\[\?\]/.test(I.event.keeper) ? `정담하루(${I.event.keeper})` : '정담하루 [?]'; $('n-help').hidden = !I.event.helpers && !I.test; $('n-helpers').textContent = I.event.helpers || '[?]'
+  $('f-wait').hidden = !I.event.waitDays; $('f-wait').textContent = `. 주소가 맞지 않으면 문자로 다시 여쭤보고, ${I.event.waitDays}일 안에 답이 없으시면 다른 분을 뽑아요`; $('n-keeper').textContent = has(I.event.keeper) ? `정담하루(${I.event.keeper})` : '정담하루'; $('n-help').hidden = !has(I.event.helpers); $('n-helpers').textContent = I.event.helpers
   const a = Date.parse(I.event.last); $('n-erase').textContent = I.event.free ? `이벤트의 마지막 추첨 ${I.event.eraseDays}일 뒤에 모두 지워요. 이벤트가 길어져도 응모하신 날부터 1년이 지나면 지워요` : Number.isFinite(a) ? `${day(a / 1000 + I.event.eraseDays * 86400, true)}까지 모두 지워요 (마지막 추첨 ${I.event.eraseDays}일 뒤)` : `마지막 추첨 ${I.event.eraseDays}일 뒤에 모두 지워요`
   $('policy').hidden = !I.event.policy; if (I.event.policy) $('policy').href = I.event.policy
   const open = I.state === 'open', L = slips().length, me = mem.get(), play = open && I.step > 0 && !L && !(me && !past(me)); $('shut').hidden = open && !play; $('to-game').hidden = !play
@@ -46,7 +51,7 @@ function paint() {
   for (const e of document.querySelectorAll('[data-coupon]')) e.hidden = !I.event.coupon; for (const e of document.querySelectorAll('[data-plain]')) e.hidden = !!I.event.coupon; for (const e of document.querySelectorAll('[data-name]')) e.textContent = I.event.coupon || ''; for (const e of document.querySelectorAll('[data-eul]')) e.textContent = eul(I.event.coupon || '')
   // 지난 이벤트에 응모한 기록은 지워요. 광고 문자에 동의한 분은 그만 받기를 누를 수 있게 남겨 둬요
   const m = mem.get(), old = m && past(m), on = m && (m.ads || m.old); if (old && !on) mem.set(null)
-  const mine = m && !old; $('again').hidden = !m || (old && !on); $('again-t').textContent = other ? '이 휴대폰에는 마지막에 응모하신 분의 응모만 보여요. 먼저 응모하신 분의 응모는 그대로 있고, 그 번호로 다시 인증하시면 볼 수 있어요' : old ? '지난 이벤트에서 광고 문자 받기에 동의하셨어요' : m?.won ? '당첨되셨어요. 적어 주신 번호로 연락드릴게요' : lot || I.step || I.daily ? `지금까지 ${m?.n || 1}번 응모하셨어요` : '이 휴대폰으로 응모하셨어요'; $('again-b').textContent = old ? '동의한 내용 보기' : open && I.daily && m?.tap ? '오늘 한 번 더 응모하기' : '내 응모 보기'
+  const mine = m && !old; $('again').hidden = !m || (old && !on); $('again-t').textContent = other ? '이 휴대폰에는 마지막에 응모하신 분의 응모만 보여요. 먼저 응모하신 분의 응모는 그대로 있고, 이 휴대폰에서 그 번호로 다시 응모하시면 볼 수 있어요' : old ? '지난 이벤트에서 광고 문자 받기에 동의하셨어요' : m?.won ? '당첨되셨어요. 적어 주신 번호로 연락드릴게요' : lot || I.step || I.daily ? `지금까지 ${m?.n || 1}번 응모하셨어요` : '이 휴대폰으로 응모하셨어요'; $('again-b').textContent = old ? '동의한 내용 보기' : open && I.daily && m?.tap ? '오늘 한 번 더 응모하기' : '내 응모 보기'
   $('form').hidden = !open || play || (mine && !other); $('other').hidden = !(open && mine && !other) || (I.step > 0 && !L)
   $('slip').hidden = !(open && (lot || I.step) && L) || (mine && !other); $('slip-t').textContent = I.step ? `응모 기회가 ${L}번 있어요. 응모하시면 모두 들어가요` : `게임을 깨서 모은 응모가 ${L}번 있어요. 응모하시면 함께 더해 드려요`; float()
 }
@@ -103,12 +108,12 @@ $('code').addEventListener('input', e => { const f = e.target, v = f.value.repla
 function check() {
   const L = [], n = $('name').value.trim(), d = digits($('phone').value), add = (id, say) => { wrong(id, say); if (say) L.push(id) }
   add('name', !n ? '이름을 적어 주세요' : /^[가-힣A-Za-z][가-힣A-Za-z .'’-]{0,28}[가-힣A-Za-z.]$/.test(n.normalize('NFC').replace(/\s+/g, ' ')) ? '' : /\d/.test(n) ? '이름에서 숫자는 빼 주세요' : '이름은 한글이나 영어로 두 글자 이상 적어 주세요')
-  add('phone', badPhone(d) || (C.phone === d ? '' : '인증번호 받기를 눌러 주세요')); add('code', !C.phone || C.phone !== d ? '' : six().length !== 6 ? '여섯 자리 숫자를 적어 주세요' : Date.now() > C.end + 5e3 ? '시간이 지났어요. 다시 받아 주세요' : '')
+  add('phone', badPhone(d) || (!I.sms || C.phone === d ? '' : '인증번호 받기를 눌러 주세요')); add('code', !I.sms || !C.phone || C.phone !== d ? '' : six().length !== 6 ? '여섯 자리 숫자를 적어 주세요' : Date.now() > C.end + 5e3 ? '시간이 지났어요. 다시 받아 주세요' : '')
   const a = $('addr').value.normalize('NFC').replace(/\s+/g, ' ').trim(); add('addr', !a ? '선물 받으실 주소를 적어 주세요' : a.length >= 6 && (a.match(/[가-힣]/g) || []).length >= 3 && /\d/.test(a) ? '' : '도로 이름과 건물 번호까지 적어 주세요')
   add('age', $('age').checked ? '' : '만 14세 이상이면 표시해 주세요'); return L
 }
 $('form').addEventListener('submit', async e => {
-  e.preventDefault(); if (busy) return; $('e-form').textContent = ''; const L = check(); if (L.length) { const k = L[0], f = k === 'phone' && !badPhone(digits($('phone').value)) ? $('ask-code') : $(k); f.focus({ preventScroll: true }); (f.closest('.field, .agree') || f).scrollIntoView({ block: 'center', behavior: 'smooth' }); return }
+  e.preventDefault(); if (busy) return; $('e-form').textContent = ''; const L = check(); if (L.length) { const k = L[0], f = k === 'phone' && I.sms && !badPhone(digits($('phone').value)) ? $('ask-code') : $(k); f.focus({ preventScroll: true }); (f.closest('.field, .agree') || f).scrollIntoView({ block: 'center', behavior: 'smooth' }); return }
   busy = true; const B = $('send'), was = B.textContent; B.disabled = true; B.textContent = '응모하는 중이에요'
   try {
     const r = await fair(() => api('/enter', { k: I.k, name: $('name').value.trim(), phone: digits($('phone').value), code: six(), addr: $('addr').value.trim(), addr2: $('addr2').value.trim(), age: $('age').checked, ads: $('ads').checked, use: $('use').checked, trap: $('trap').value, v: SEEN, q: once.get(), slips: slips() }))
@@ -121,7 +126,7 @@ $('form').addEventListener('submit', async e => {
 
 // 응모한 뒤
 function done(again, moved) {
-  const old = past(E); $('done-t').textContent = old ? '동의하신 내용이에요' : again ? '이미 응모하셨어요' : '응모했어요'; $('done-t').className = old || again ? '' : 'pic'; $('ticket').hidden = $('undo').hidden = $('d-tip').hidden = old; $('fresh').hidden = !old || I.state !== 'open'; $('shop').hidden = !$('fresh').hidden
+  const old = past(E); $('done-t').textContent = old ? '동의하신 내용이에요' : again ? '이미 응모하셨어요' : '응모했어요'; $('done-t').className = old || again ? '' : 'pic'; $('ticket').hidden = $('undo').hidden = old; $('d-tip').hidden = old || !has(I.event.contact); $('fresh').hidden = !old || I.state !== 'open'; $('shop').hidden = !$('fresh').hidden
   $('d-id').textContent = E.id; $('d-after').textContent = old ? '지난 이벤트에서 동의하신 내용이에요. 이번 이벤트에는 새로 응모해 주세요' : (again ? '전에 응모하신 번호예요. 그 응모를 이어서 보여 드려요. ' : '') + (moved ? '받으실 주소는 방금 적으신 곳으로 바꿨어요. ' : '') + news(); linked($('d-contact'), I.event.contact || '[?]'); $('ads2').checked = $('use2').checked = false; $('e-ask').textContent = $('e-done').textContent = ''
   $('ask').hidden = E.ads || !!E.off || !!E.no || old; count(); result(); show('done')
 }
