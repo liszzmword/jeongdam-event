@@ -77,12 +77,10 @@ ol.must li::marker{font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* 넓은 화면의 당첨자 표: 번호와 횟수가 두 줄로 꺾이지 않게 칸 폭을 정해요 */
 @media (min-width:861px){
-  #won table{table-layout:fixed}
   #won td:nth-child(2),#won td:nth-child(3),#p-list td:nth-child(3){white-space:nowrap}
-  #won td:nth-child(2){width:9.4em}
-  #won td:nth-child(3){width:6.2em}
-  #won td:nth-child(4){width:6.8em}
-  #won td:nth-child(5){width:18em}
+  #won tr{display:grid;grid-template-columns:minmax(0,1fr) 9em 6.4em 6em 19.6em;align-items:start;border-bottom:2px solid var(--w)}
+  #won td{border:0}
+  #won td.where{grid-column:1/-1}
 }
 @media (max-width:860px){
   .nums li{padding:10px 3px 12px}
@@ -124,3 +122,10 @@ ol.must li::marker{font-weight:700}
 #p-ads textarea{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:12px;border:0;border-radius:0;background:#fff;color:var(--K);font:inherit;line-height:1.6;resize:vertical;box-shadow:inset 0 0 0 2px var(--K)}
 #sure-p{white-space:pre-line;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
 td.twin{white-space:pre-line;color:#b3261e;font-weight:700}
+
+#won td.where{order:9;grid-column:1/-1;padding-top:0;font-size:var(--fs);text-align:left}
+#won td.where::before{content:"받으실 곳 ";color:var(--b);font-weight:700}
+@media (max-width:860px){#won td.where{padding:2px 0 4px}}
+#stop-box h2{margin-top:0}
+#stop-box .row{margin-top:14px}
+#stop-box .row input{flex:1 1 260px;max-width:300px;padding-right:10px}

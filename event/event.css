@@ -33,6 +33,7 @@ h1 .big{display:block;width:min(302px,calc(100vw - 16px));height:auto;margin:10p
 .body>.slip+*{margin-top:56px}
 .field{margin-top:20px}
 .field label{display:block;margin-bottom:6px}
+.field .sub{margin-top:14px}
 .pair{display:flex;flex-wrap:wrap;gap:10px 8px}
 .pair input{flex:1 1 12.2em;width:auto;min-width:0;font-size:clamp(20px,6.2vw,24px)}
 .pair .btn{flex:1 1 9.4em;width:auto;min-width:9.4em;min-height:52px;margin-bottom:6px;padding:4px 14px 8px;font-variant-numeric:tabular-nums}

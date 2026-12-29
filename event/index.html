@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>정담하루 주스 선물 이벤트</title>
-<meta name="description" content="이름과 휴대폰 번호로 응모해요. 물건을 사지 않아도 응모할 수 있어요.">
+<meta name="description" content="이름, 휴대폰 번호, 받으실 주소로 응모해요. 물건을 사지 않아도 응모할 수 있어요.">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="정담하루">
 <meta property="og:title" content="정담하루 주스 선물 이벤트">
-<meta property="og:description" content="이름과 휴대폰 번호로 응모해요. 물건을 사지 않아도 응모할 수 있어요.">
+<meta property="og:description" content="이름, 휴대폰 번호, 받으실 주소로 응모해요. 물건을 사지 않아도 응모할 수 있어요.">
 <meta property="og:image" content="https://game.jeongdamharu.com/art/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,7 +49,7 @@
         <div><dt>당첨 인원</dt><dd><span id="f-winners"></span><small id="f-few"></small></dd></div>
         <div><dt>응모 기간</dt><dd id="f-when"></dd></div>
         <div><dt>추첨</dt><dd><span id="f-at">날마다 밤 12시</span><small id="f-draw"></small></dd></div>
-        <div><dt>당첨 연락</dt><dd>문자로 알려 드려요<small>당첨되신 분께만 연락드리고, 선물 받으실 주소도 그때 여쭤봐요<span id="f-wait" hidden></span></small></dd></div>
+        <div><dt>당첨 연락</dt><dd>문자로 알려 드려요<small>당첨되신 분께만 연락드리고, 응모할 때 적어 주신 주소로 보내 드려요<span id="f-wait" hidden></span></small></dd></div>
         <div data-lot><dt>응모 횟수</dt><dd>누구나 한 번<small>게임을 한 판 깰 때마다 한 번씩 늘어요. 하루에 <span data-cap></span>번까지 늘릴 수 있어요. 응모가 많을수록 뽑힐 확률이 높아져요</small></dd></div>
         <div data-step><dt>응모 방법</dt><dd>게임 깨기<small>주스 정렬은 <span data-every></span>단계를 깰 때마다 한 번씩, <span data-top></span>단계까지 모두 <span data-all></span>번이에요. 다른 다섯 게임은 한 판 깰 때마다 한 번씩, 모두 합쳐 하루 <span data-laps></span>번까지예요. 주스 가게는 하루 장사를 마치면, 달리기와 과일 받기는 주스 두 병을 만들면 한 판이에요. 응모가 많을수록 뽑힐 확률이 높아져요</small></dd></div>
         <div data-daily><dt>응모 횟수</dt><dd>하루에 한 번<small>날마다 다시 들러서 한 번씩 더 응모할 수 있어요. 응모가 많을수록 뽑힐 확률이 높아져요</small></dd></div>
@@ -62,7 +62,7 @@
     <p class="win again" id="again" hidden><span id="again-t"></span> <button type="button" class="btn" id="again-b"></button><button type="button" class="text" id="other" hidden>다른 분이 응모하기</button></p>
     <p class="win slip" id="slip" hidden><img class="ico" src="../art/coupon.png" width="32" height="20" alt=""><span id="slip-t"></span></p>
 
-    <form id="form" data-v="3" class="win" novalidate hidden aria-labelledby="h-form">
+    <form id="form" data-v="4" class="win" novalidate hidden aria-labelledby="h-form">
       <h2 id="h-form" class="tag">응모하기</h2>
       <div class="field">
         <label for="name">이름</label>
@@ -82,6 +82,15 @@
         <p class="hint" id="h-code"></p>
         <p class="err" id="e-code" role="alert"></p>
       </div>
+      <div class="field">
+        <label for="addr">선물 받으실 주소</label>
+        <input id="addr" name="addr" type="text" autocomplete="address-line1" maxlength="100" placeholder="도로 이름과 건물 번호" enterkeyhint="next" aria-required="true" aria-describedby="h-addr e-addr">
+        <p class="err" id="e-addr" role="alert"></p>
+        <label class="sub" for="addr2">동, 호수</label>
+        <input id="addr2" name="addr2" type="text" autocomplete="address-line2" maxlength="60" placeholder="없으면 비워 두세요" enterkeyhint="done" aria-describedby="h-addr e-addr2">
+        <p class="err" id="e-addr2" role="alert"></p>
+        <p class="hint" id="h-addr">시와 구부터 적어 주세요. 당첨되신 분의 주소만 열어 봐요</p>
+      </div>
       <div class="trap" aria-hidden="true"><label>비워 두세요 <input id="trap" name="homepage" type="text" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="agree">
@@ -94,7 +103,7 @@
         <h3 id="h-use">적어 주신 정보는 이렇게 써요</h3>
         <dl>
           <div><dt>쓰는 곳</dt><dd>응모 접수, 본인 번호인지 문자로 확인, 같은 번호나 같은 휴대폰으로 여러 번 응모했는지 확인, 추첨, 당첨 안내와 본인 확인, 선물 보내기</dd></div>
-          <div><dt>받는 것</dt><dd>이름, 휴대폰 번호. 응모하신 때와 횟수, 이 휴대폰을 구별하는 아무 뜻 없는 표식도 함께 적어 둬요. 당첨되신 분께만 선물 받으실 주소를 따로 여쭤봐요</dd></div>
+          <div><dt>받는 것</dt><dd>이름, 휴대폰 번호, 선물 받으실 주소. 응모하신 때와 횟수, 이 휴대폰을 구별하는 아무 뜻 없는 표식도 함께 적어 둬요. 주소는 잠가서 넣어 두고 당첨되신 분 것만 열어요</dd></div>
           <div><dt>받는 곳</dt><dd id="n-keeper">정담하루</dd></div>
           <div id="n-help" hidden><dt>맡기는 곳</dt><dd id="n-helpers"></dd></div>
           <div><dt>지우는 때</dt><dd class="strong" id="n-erase">마지막 추첨 30일 뒤</dd></div>
@@ -173,7 +182,7 @@
   <div class="body">
     <p class="lab">정담하루 이벤트</p>
     <h1 tabindex="-1" id="gone-t">응모를 취소했어요</h1>
-    <p class="after win" id="gone-p">이름과 번호를 지웠어요. 광고 문자도 보내지 않을게요.</p>
+    <p class="after win" id="gone-p">이름과 번호, 주소를 지웠어요. 광고 문자도 보내지 않을게요.</p>
     <button class="btn ghost" type="button" id="back">처음으로</button>
   </div>
 </main>
@@ -182,7 +191,7 @@
 
 <dialog id="sure" aria-labelledby="sure-t">
   <h2 id="sure-t">응모를 취소할까요</h2>
-  <p id="sure-p">이름과 번호, 지금까지 한 응모를 바로 지워요. 광고 문자에 동의하셨다면 그 동의도 함께 취소돼요.</p>
+  <p id="sure-p">이름과 번호, 주소, 지금까지 한 응모를 바로 지워요. 광고 문자에 동의하셨다면 그 동의도 함께 취소돼요.</p>
   <div><button class="btn" type="button" id="sure-no">그대로 두기</button><button class="btn ghost" type="button" id="sure-yes">응모 취소하기</button></div>
 </dialog>
 <noscript><p class="test">이 페이지는 자바스크립트를 켜야 응모할 수 있어요.</p></noscript>
