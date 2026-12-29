@@ -1,5 +1,5 @@
 // net.js — 화면은 여기, 서버는 Supabase에 있어요. 화면이 부르는 /api/ 를 Supabase로 보내 줘요
-// 주소가 서로 달라서 쿠키를 못 써요. 서버가 준 표식은 이 휴대폰에, 명단에 들어간 표시는 이 창에만 둬요
+// 주소가 서로 달라서 쿠키를 못 써요. 서버가 준 표식은 이 휴대폰에 둬요
 (() => {
   const API = 'https://bnkyuvaoqeujkfbixzio.supabase.co/functions/v1/jd', get = (s, k) => { try { return s.getItem(k) || '' } catch { return '' } }, put = (s, k, v) => { try { v ? s.setItem(k, v) : s.removeItem(k) } catch {} }, L = localStorage, S = sessionStorage, u = new URL(location.href), h = new URLSearchParams(u.hash.slice(1))
   const JD = window.JD = { gate: u.searchParams.get('k') || get(L, 'jd-gate'), setup: h.get('setup') || '' }

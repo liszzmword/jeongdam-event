@@ -31,7 +31,7 @@ const past = m => { const a = Date.parse(I?.event.start) / 1000; return !!m.gone
 let still = 0; const hush = () => { document.body.classList.add('still'); clearTimeout(still); still = setTimeout(() => document.body.classList.remove('still'), 700) }
 function show(id) { hush(); for (const k of ['page', 'done', 'gone']) $(k).hidden = k !== id; scrollTo(0, 0); $(id + '-t')?.focus({ preventScroll: true }); float() }
 function paint() {
-  $('test').hidden = !I.test; document.title = I.event.title || document.title; const bare = I.state === 'unset' && !I.test
+  document.title = I.event.title || document.title; const bare = I.state === 'unset' && !I.test
   $('info').hidden = $('per').hidden = bare; $('cond').hidden = bare || I.state === 'over'; $('shop-t').hidden = !I.event.shop; $('shop-t').textContent = I.event.shop || ''
   const N = I.event.daily, D = I.event.draws, many = N && I.state !== 'over' ? D === 1 ? N + '명' : `날마다 ${N}명` : ''; $('per-t').textContent = I.state === 'soon' ? from() + '부터' : I.state === 'over' ? (I.event.end ? day(I.event.end) + '에 끝났어요' : '끝났어요') : I.event.free ? from() + '부터' : till() + '까지'; $('per-n').textContent = many
   const lot = I.lot > 0; for (const e of document.querySelectorAll('[data-lot]')) e.hidden = !lot; for (const e of document.querySelectorAll('[data-daily]')) e.hidden = !I.daily || D === 1; for (const e of document.querySelectorAll('[data-once]')) e.hidden = lot || !!I.step || (I.daily && D !== 1); for (const e of document.querySelectorAll('[data-step]')) e.hidden = !I.step; for (const [k, v] of [['every', I.step], ['top', I.top], ['laps', I.laps], ['all', I.step ? Math.floor(I.top / I.step) : '']]) for (const e of document.querySelectorAll(`[data-${k}]`)) e.textContent = v; for (const e of document.querySelectorAll('[data-cap]')) e.textContent = I.lot
@@ -42,7 +42,7 @@ function paint() {
   $('policy').hidden = !I.event.policy; if (I.event.policy) $('policy').href = I.event.policy
   const open = I.state === 'open', L = slips().length, me = mem.get(), play = open && I.step > 0 && !L && !(me && !past(me)); $('shut').hidden = open && !play; $('to-game').hidden = !play
   $('reload').hidden = true; if (play) { $('shut-t').textContent = '게임을 깨면 응모할 수 있어요'; $('shut-p').textContent = `아무 게임이나 한 판 깨고 다시 와 주세요. 주스 정렬은 ${I.step}단계까지예요` } if (!open) { const [t, p] = { unset: ['준비하고 있어요', '열리면 이 자리에서 응모할 수 있어요'], soon: [from() + '부터 응모할 수 있어요', '그때 다시 들러 주세요'], over: ['응모가 끝났어요', '당첨되신 분께만 문자로 연락드려요'] }[I.state] || ['지금은 응모할 수 없어요', '잠깐 뒤에 다시 들러 주세요']; $('shut-t').textContent = t; $('shut-p').textContent = p }
-  // 쿠폰은 가게에서 정했을 때만 말해요. 시험판에서는 [?]로 보여요
+  // 쿠폰은 가게에서 정했을 때만 말해요. 정하기 전에는 [?]로 보여요
   for (const e of document.querySelectorAll('[data-coupon]')) e.hidden = !I.event.coupon; for (const e of document.querySelectorAll('[data-plain]')) e.hidden = !!I.event.coupon; for (const e of document.querySelectorAll('[data-name]')) e.textContent = I.event.coupon || ''; for (const e of document.querySelectorAll('[data-eul]')) e.textContent = eul(I.event.coupon || '')
   // 지난 이벤트에 응모한 기록은 지워요. 광고 문자에 동의한 분은 그만 받기를 누를 수 있게 남겨 둬요
   const m = mem.get(), old = m && past(m), on = m && (m.ads || m.old); if (old && !on) mem.set(null)
@@ -52,7 +52,7 @@ function paint() {
 }
 async function load() {
   const r = await api(''); if (!r.ok) { $('form').hidden = $('info').hidden = $('per').hidden = $('cond').hidden = true; $('to-game').hidden = true; $('shut').hidden = false; $('shut-t').textContent = '페이지를 불러오지 못했어요'; $('shut-p').textContent = r.why === 'net' ? '인터넷 연결을 확인하고 다시 불러와 주세요' : r.say || '잠깐 뒤에 다시 불러와 주세요'; $('reload').hidden = false; return false }
-  const see = r.test && new URLSearchParams(location.search).get('see'); if (['soon', 'open', 'over'].includes(see)) r.state = see      // 시험판에서 시작 전과 끝난 뒤 화면을 미리 봐요
+  const see = r.test && new URLSearchParams(location.search).get('see'); if (['soon', 'open', 'over'].includes(see)) r.state = see      // 손님께 열기 전에는 시작 전과 끝난 뒤 화면을 미리 봐요
   I = r; got = Date.now(); paint(); fresh(); return true
 }
 
